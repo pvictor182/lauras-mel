@@ -33,7 +33,9 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border:0;backgr
 <style>
 nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:30px;height:132px;padding:0 max(3vw,16px);transition:color .5s,background .3s}
 nav.light,nav.esc{color:#f6eee2}nav.solid{height:88px}nav{transition:color .5s,background .3s,height .4s cubic-bezier(.16,.84,.24,1)!important}nav.solid{background:#fffaf0;color:var(--ink);box-shadow:0 1px #28301a1f}
-nav .logo{display:block;border-radius:50%}nav .logo img{width:120px;height:120px;transition:width .4s cubic-bezier(.16,.84,.24,1),height .4s cubic-bezier(.16,.84,.24,1);box-shadow:0 8px 24px -10px #1a0e0680;border-radius:50%}nav.solid .logo img{width:80px;height:80px}@media(max-width:760px){nav{height:104px}nav .logo img{width:94px;height:94px}nav.solid{height:80px}nav.solid .logo img{width:72px;height:72px}}
+nav .logo{display:block;border-radius:50%}nav .logo img{width:120px;height:120px;transition:width .4s cubic-bezier(.16,.84,.24,1),height .4s cubic-bezier(.16,.84,.24,1);box-shadow:0 8px 24px -10px #1a0e0680;border-radius:50%}nav.solid .logo img{width:80px;height:80px}@media(max-width:760px){nav{height:104px}nav .logo img{width:94px;height:94px}nav.solid{height:80px}nav.solid .logo img{width:72px;height:72px}}@media(max-width:899px) and (max-height:719px){nav{height:86px}nav .logo img{width:76px;height:76px}#dots{display:none!important}}@media(max-width:760px){#cta .btn{padding:0 18px;font-size:15px;margin-left:3px;margin-right:3px}#cta div{white-space:nowrap}}
+#mb{display:none;width:46px;height:46px;margin-right:-10px;position:relative}#mb::before,#mb::after{content:"";position:absolute;left:10px;right:10px;height:2px;background:currentColor;top:18px}#mb::after{top:27px}@media(max-width:760px){#mb{display:block}nav{gap:16px}}
+#mn{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:26px 24px;background:#1a0e06;color:#f6eee2}#mn[open]{animation:mn .5s cubic-bezier(.16,.84,.24,1)}@keyframes mn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}#mn .ar{display:block;margin-left:auto;border-color:#f6eee266}#mn a{display:block;text-decoration:none;font:400 clamp(30px,9vw,46px)/1.15 var(--serif);padding:14px 0;border-bottom:1px solid #f6eee21f}#mn a:last-child{font:500 17px Outfit,sans-serif;color:#d9b777;border:0;margin-top:18px}
 nav .l{display:flex;gap:28px;margin-left:auto}nav .l a{text-decoration:none;font-weight:500;font-size:18px;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 78%/0 1px no-repeat;transition:background-size .35s cubic-bezier(.2,.7,.1,1)}nav .l a:hover{background-size:100% 1px}
 #bag{display:flex;align-items:center;gap:9px;min-height:44px;font-size:18px;font-weight:500;padding:0}#dot{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--olive);color:#fff;font-size:13px}nav.light:not(.solid) #dot,nav.esc #dot{background:#f6eee2;color:#2b1f14}
 @media(max-width:760px){nav .l{display:none}nav #bag{margin-left:auto}}
@@ -65,7 +67,8 @@ nav .l{display:flex;gap:28px;margin-left:auto}nav .l a{text-decoration:none;font
 </style>
 <nav aria-label="Principal"><a class="logo" href="#topo" aria-label="Laura's Mel, início"><img src="img/logo.png" alt="Laura's Mel Fragrances" width="92" height="92"></a>
 <div class="l"><a href="#ambientes">Qual aroma escolher</a><a href="#loja">Loja</a><a href="#empresas">Para empresas</a><a href="#presentes">Lembrancinhas</a></div>
-<button id="bag">Sacola <span id="dot">0</span></button></nav>
+<button id="bag">Sacola <span id="dot">0</span></button><button id="mb" aria-label="Abrir menu"></button></nav>
+<dialog id="mn" aria-label="Menu"><button class="ar" aria-label="Fechar menu">×</button><a href="#ambientes">Qual aroma escolher</a><a href="#loja">Loja</a><a href="#empresas">Para empresas</a><a href="#presentes">Lembrancinhas</a><a target="_blank" rel="noopener" href="https://wa.me/5514981143582">WhatsApp (14) 98114-3582</a></dialog>
 <header id="topo" class="pre">
 <div id="world"><div class="ly" id="sb"><div id="mesa"></div><img id="sm" src="img/sombra-mesa.webp" alt=""></div><div class="ly" id="s0"><div class="frame"><img class="pl" src="img/lago.jpg" alt=""><canvas class="pl" id="agua"></canvas></div><h1 id="mark" aria-label="Laura's Mel"><span>Laura’s</span> <span>Mel</span></h1><div id="hi"><p>Aromas para seu lar e sua empresa</p><a class="btn" href="#loja">Ver a loja</a></div></div>
 <div class="ly" id="s1"></div>
@@ -193,7 +196,7 @@ for(let i=0;i<=40;i++){const u=i/40,e=ez(u),y=ez(Math.pow(u,1.25)),s=1+(sc-1)*e,
 const a=el.animate(K,{duration:950,fill:'both'});a.onfinish=()=>{el.remove();end()}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){const i=b.closest('li,#pick')?.querySelector('.ph img:last-child');i?fly(i.cloneNode(),i.closest('#pick')?{left:i.getBoundingClientRect().left+100,top:i.getBoundingClientRect().top+60,width:220,height:280}:i.getBoundingClientRect(),b.dataset.add):0}
 const q=e.target.closest('[data-q]');if(q){const k=q.dataset.k,d=q.dataset.q;bag[k]+=+d;if(bag[k]<1)delete bag[k];draw();$(`#ci [data-k="${k}"][data-q="${d}"]`)?.focus()}});
-$('#bag').onclick=()=>$('#cart').showModal();$('#cx').onclick=()=>$('#cart').close();$('#cart').onclick=e=>{if(e.target===$('#cart'))$('#cart').close()};draw();
+$('#mb').onclick=()=>$('#mn').showModal();$('#mn').onclick=e=>{if(e.target.closest('a,button'))$('#mn').close()};$('#bag').onclick=()=>$('#cart').showModal();$('#cx').onclick=()=>$('#cart').close();$('#cart').onclick=e=>{if(e.target===$('#cart'))$('#cart').close()};draw();
 </script>
 <script src="historia.js"></script>
 <script src="movimento.js"></script>

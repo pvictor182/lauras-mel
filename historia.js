@@ -1,8 +1,8 @@
 // História em quatro cenas: o frasco fica preso na tela e o cenário muda em volta dele.
 (()=>{
 const el=$('#topo'),nav=$('nav'),jar=$('#jar'),hand=$('#hand'),s0=$('#s0'),s1=$('#s1'),s2=$('#s2'),s3=$('#s3'),mark=$('#mark'),JR=1448/920,HR=262/858;
-$('#s1').innerHTML=[['cha','Chá Branco','Suave e levemente floral'],['lavanda','Lavanda','Para a roupa de cama'],['limao','Limão Siciliano','Cítrico, com verbena'],['figo','Flor de Figo','Figa Bloom, em difusor'],['cereja','Cereja e Avelã','A mais vendida da casa']].map(c=>`<div class="chip"><div><div class="ci"><img src="img/c-${c[0]}.jpg" alt=""></div><b>${c[1]}</b><span>${c[2]}</span></div></div>`).join('');
-$('#rows').innerHTML=[['leve','Leve e fresco','Fragrância com sensação de limpeza e bem-estar.'],['amb','Para qualquer ambiente','Sala, quarto, escritório, lavabo e onde mais você quiser.'],['car','Feito com carinho','Produção artesanal em Lins, para o seu bem-estar e o de quem você ama.']].map(r=>`<div class="row"><div class="rt"><img src="img/b-${r[0]}.jpg" alt=""></div><div><h3>${r[1]}</h3><p>${r[2]}</p></div></div>`).join('');
+$('#s1').innerHTML=[['cha','Chá Branco','Suave e floral'],['lavanda','Lavanda','Para os lençóis'],['limao','Limão Siciliano','Cítrico, com verbena'],['figo','Flor de Figo','Figa Bloom'],['cereja','Cereja e Avelã','A mais vendida']].map(c=>`<div class="chip"><div><div class="ci"><img src="img/c-${c[0]}.jpg" alt=""></div><b>${c[1]}</b><span>${c[2]}</span></div></div>`).join('');
+$('#rows').innerHTML=[['leve','Leve e fresco','Fragrância com sensação de limpeza e bem-estar.'],['amb','Para qualquer ambiente','Sala, quarto, escritório, lavabo e onde mais você quiser.'],['car','Feito com carinho','Cada frasco é produzido à mão em Lins, SP.']].map(r=>`<div class="row"><div class="rt"><img src="img/b-${r[0]}.jpg" alt=""></div><div><h3>${r[1]}</h3><p>${r[2]}</p></div></div>`).join('');
 const N=['Início','Aromas','Benefícios','Levar para casa'];$('#dots').innerHTML=N.map((n,i)=>`<button data-g="${i}" aria-label="Cena ${i+1}: ${n}"></button>`).join('');
 // curvas
 const bz=(a,b,c,d)=>{const f=(p,q,t)=>3*(1-t)*(1-t)*t*p+3*(1-t)*t*t*q+t*t*t;return x=>{if(x<=0)return 0;if(x>=1)return 1;let l=0,h=1,t=x;for(let i=0;i<22;i++){t=(l+h)/2;f(a,c,t)<x?l=t:h=t}return f(b,d,t)}};
@@ -12,19 +12,20 @@ const to=(k,v,d,e,dl=0)=>{if(calm||!d){ch[k]=v;delete tw[k]}else tw[k]={a:ch[k],
 let st=0,K=[],hw,hx,ht,W,vw,vh,s,fl,ft,tm=0,lock=0;
 const V=(o,n)=>{for(const k in o)el.style.setProperty('--'+k,typeof o[k]==='number'?o[k]+'px':o[k])};
 function layout(){vw=el.clientWidth;vh=el.clientHeight;const port=vw/vh<1.08;s=Math.max(vw/1440,vh/900);const c=Math.min(vw/1440,vh/900);fl=(vw-1440*s)/2;ft=(vh-900*s)/2;const ul=(vw-1440*c)/2,ut=(vh-900*c)/2,F=(x,y,w)=>[fl+x*s,ft+y*s,w*s],U=(x,y,w)=>[ul+x*c,ut+y*c,w*c],mx=Math.max,mn=Math.min;
-const w0=218*s,f0=port?ft+46*s:Math.min(Math.max(ft,122+w0*JR-492*s),0);el.style.setProperty('--ft0',f0+'px');K[0]=[fl+720*s,f0+492*s,w0];K[3]=F(720,697,166);const chips=[...document.querySelectorAll('.chip')],put=(i,x,y)=>{chips[i].style.left=x+'px';chips[i].style.top=y+'px'};let chip;
-if(port){K[3][2]=mn(K[3][2],.42*vw);chip=mn(mx(58,.18*vw,0),.115*vh,104);const cn=mn(mx(13,.036*vw),18),top=mx(112,.125*vh)+chip/2,r2=top+chip+mx(86,.1*vh);
-put(1,.19*vw,top+.4*chip);put(2,.5*vw,top);put(3,.81*vw,top+.4*chip);put(0,.24*vw,r2+.35*chip);put(4,.76*vw,r2+.35*chip);chips.forEach(e=>e.style.width=.33*vw+'px');
-V({chip,cn,cs:mn(mx(12,.03*vw),16)});const tp=r2+.35*chip+chip*.5+92,w1=mn(.52*vw,(.945*vh-tp)/JR);K[1]=[vw/2,.945*vh,w1];
-const w=mn(.36*vw,.2*vh);K[2]=[vw/2,.84*vh,w];V({rt:mn(mx(50,.14*vw),80),rh:mn(mx(18,.05*vw),26),rp:mn(mx(14,.036*vw),18),rg:mn(mx(14,.024*vh),28),rw:'none',th:mn(mx(30,.085*vw),52),tb:22});
-$('#rows').style.cssText=`left:max(20px,6vw);right:44px;top:${mx(118,.135*vh)}px`;$("#cta").style.top=mx(124,.145*vh)+'px';hw=w*3.797}
+const lb=vh<720?82:101,w0=218*s,f0=port?ft+46*s:Math.min(Math.max(ft,122+w0*JR-492*s),0);el.style.setProperty('--ft0',f0+'px');K[0]=[fl+720*s,f0+492*s,w0];K[3]=F(720,697,166);const chips=[...document.querySelectorAll('.chip')],put=(i,x,y)=>{chips[i].style.left=x+'px';chips[i].style.top=y+'px'};let chip;
+if(port){K[3][2]=mn(K[3][2],.42*vw);chip=mn(mx(54,.18*vw),.112*vh,104);const cn=mn(mx(13,.036*vw),18),top=lb+8+chip/2,r2=top+chip+mx(58,.095*vh);
+put(1,.19*vw,top+.3*chip);put(2,.5*vw,top);put(3,.81*vw,top+.3*chip);put(0,.25*vw,r2+.25*chip);put(4,.75*vw,r2+.25*chip);chips.forEach(e=>e.style.width=.33*vw+'px');
+V({chip,cn,cs:mn(mx(12,.03*vw),16),rt:mn(mx(44,.13*vw),.09*vh,80),rh:mn(mx(17,.048*vw),26),rp:mn(mx(14,.036*vw),18),rg:mn(mx(10,.022*vh),28),rw:'none',th:mn(mx(28,.085*vw),.052*vh,52),tb:mn(mx(12,.026*vh),24)});
+const tp=r2+.25*chip+chip*.5+mx(50,.075*vh),w1=mn(.52*vw,(.945*vh-tp)/JR);K[1]=[vw/2,.945*vh,w1];
+const rw=$('#rows');rw.style.cssText=`left:max(20px,6vw);right:24px;top:${lb+mx(8,.03*vh)}px`;const rb=rw.offsetTop+rw.offsetHeight,by=.86*vh,w=mn(.36*vw,.2*vh,(by-rb-14)/JR);hw=mx(w*3.797,.8*vw);K[2]=[vw/2,by,hw/3.797];
+$('#cta').style.top=lb+mx(6,.03*vh)+'px'}
 else{chip=mx(44,116*c);chips.forEach(e=>e.style.width='');V({chip,cn:mx(13,21*c),cs:mx(12,17*c),rt:mx(48,100*c),rh:mx(17,28*c),rp:mx(13,17.5*c),rg:mx(14,42*c),rw:mn(mx(210,350*c),vw-ul-960*c-mx(48,100*c)*1.28-54),th:mx(28,54*c),tb:mx(14,26*c)});
 const kx=mx(c,.94*vw/1440),dy=mx(0,100-(ut+196*c-chip/2));[[230,440],[442,272],[720,196],[998,272],[1210,440]].forEach((p,i)=>put(i,vw/2+(p[0]-720)*kx,ut+p[1]*c+dy));
 {const y=ut+846*c,tp=ut+(196+58)*c+dy+mx(62,58*c)+12,w=mn(286*c,(y-tp)/JR);K[1]=[vw/2,y,w]}K[2]=U(465,668,236);hw=mx(K[2][2]*3.797,(K[2][0]+14)/.6);K[2][2]=hw/3.797;$('#rows').style.cssText=`left:${mx(ul+880*c,K[2][0]+.4*hw+26)}px;top:50%;transform:translateY(-46%)`;$('#cta').style.top=mx(112,ut+112*c)+'px'}
-hx=K[2][0]-(port?.63:.6)*hw;K[2][0]=hx+.63*hw;ht=K[2][1]-84/858*hw;$('#handf').style.width=hw+'px';{const a=$('#hs').style;a.width=hw*2236/1716+'px';const m=$('#mesa').style,z=$('#sm').style,k=K[1];m.top=k[1]-k[2]*.24+'px';z.width=k[2]*1500/420+'px';z.left=k[0]-k[2]*500/420+'px';z.top=k[1]-k[2]*150/420+'px'}hand.style.width=hw+'px';W=Math.max(...K.map(k=>k[2]));jar.style.width=W+'px';
+hx=mn(K[2][0]-(port?.63:.6)*hw,0);K[2][0]=hx+.63*hw;ht=K[2][1]-84/858*hw;$('#handf').style.width=hw+'px';{const a=$('#hs').style;a.width=hw*2236/1716+'px';const m=$('#mesa').style,z=$('#sm').style,k=K[1];m.top=k[1]-k[2]*.24+'px';z.width=k[2]*1500/420+'px';z.left=k[0]-k[2]*500/420+'px';z.top=k[1]-k[2]*150/420+'px'}hand.style.width=hw+'px';W=Math.max(...K.map(k=>k[2]));jar.style.width=W+'px';
 // marca atrás do frasco
 const [a,b]=mark.children,jt=K[0][1]-K[0][2]*JR;mark.style.fontSize='100px';const wa=a.offsetWidth/100,wb=b.offsetWidth/100;
-if(port){const fs=.82*vw/(wa+wb+.24);mark.style.fontSize=fs+'px';mark.style.top=Math.max(106,jt-fs*1.0)+'px';const l=(vw-fs*(wa+wb+.24))/2;a.style.left=l+'px';b.style.left=l+fs*(wa+.24)+'px'}
+if(port){const fs=mn(.82*vw/(wa+wb+.24),(jt-lb-8)/.8);mark.style.fontSize=fs+'px';mark.style.top=jt-3-.92*fs-mx(0,(jt-lb-.8*fs)*.3)+'px';const l=(vw-fs*(wa+wb+.24))/2;a.style.left=l+'px';b.style.left=l+fs*(wa+.24)+'px'}
 else{const g=K[0][2]*.56,fs=Math.min(178*s,(vw/2-g-40)/wa);mark.style.fontSize=fs+'px';mark.style.top=Math.max(80-.2*fs,jt+.44*K[0][2]*JR-.55*fs)+'px';a.style.left=vw/2-g-wa*fs+'px';b.style.left=vw/2+g+'px'}
 V({s,fl,ft});gl?.size()}
 function draw(){const near=(k,r)=>Math.max(0,1-(Math.abs(ch.x-K[k][0])+Math.abs(ch.y-K[k][1])+Math.abs(ch.w-K[k][2]))/r);const h=ch.intro*vh;jar.style.transform=`translate3d(${ch.x-W/2}px,${ch.y-W*JR+h}px,0) scale(${ch.w/W})`;
@@ -42,7 +43,7 @@ to('hero',n?0:1,q(700),EP);to('bene',n>1?1:0,q(650),EP);to('out',n===3?1:0,q(n==
 [s1,s2,s3].forEach(e=>e.classList.remove('on'));clearTimeout(tm);if(n){const f=()=>[0,s1,s2,s3][n].classList.add('on');now||calm?f():tm=setTimeout(f,n===1?(p>1?600:1000):n===2?(p>2?350:550):1350)}
 [s0,s1,s2,s3].forEach((e,i)=>e.inert=i!==n);document.querySelectorAll('#dots button').forEach((b,i)=>b.setAttribute('aria-current',i===n));if(now)draw()}
 // entrada: um gesto, uma cena; depois da última, a página segue para a loja
-const free=()=>!$('#cart').open,sair=()=>$('#frase').scrollIntoView({behavior:calm?'auto':'smooth'});
+const free=()=>!$('#cart').open&&!$('#mn').open,sair=()=>$('#frase').scrollIntoView({behavior:calm?'auto':'smooth'});
 function step(d){const n=performance.now();if(n<lock)return;if(st===3&&d>0){lock=n+900;return sair()}if(st===0&&d<0)return;lock=n+1000;go(st+d)}
 let lw=0,ld=0,acc=0,fresh=true;
 addEventListener('wheel',e=>{if(!free()||e.ctrlKey)return;const n=performance.now(),d=e.deltaY*(e.deltaMode?40:1),nw=n-lw>160||Math.abs(d)>ld*1.6+4;lw=n;ld=Math.abs(d);
